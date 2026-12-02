@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 00:00+0000\n"
-"PO-Revision-Date: 2026-11-20 00:00+0000\n"
+"POT-Creation-Date: 2026-12-02 00:00+0000\n"
+"PO-Revision-Date: 2026-12-02 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -24,6 +24,47 @@ msgstr "Yritykset"
 #: model:ir.model,name:purchase_report_title.model_res_config_settings
 msgid "Config Settings"
 msgstr "Asetukset"
+
+#. module: purchase_report_title
+#: model:ir.model.fields,field_description:purchase_report_title.field_res_company__hide_purchase_report_name
+#: model:ir.model.fields,field_description:purchase_report_title.field_res_config_settings__hide_purchase_report_name
+msgid "Hide Purchase Report Name"
+msgstr "Piilota ostotilauksen nimi"
+
+#. module: purchase_report_title
+#: model:ir.model.fields,field_description:purchase_report_title.field_res_company__hide_purchase_report_text
+#: model:ir.model.fields,field_description:purchase_report_title.field_res_config_settings__hide_purchase_report_text
+msgid "Hide Purchase Report Text"
+msgstr "Piilota ostotilauksen teksti"
+
+#. module: purchase_report_title
+#: model:ir.model.fields,field_description:purchase_report_title.field_res_company__hide_purchase_report_title
+#: model:ir.model.fields,field_description:purchase_report_title.field_res_config_settings__hide_purchase_report_title
+msgid "Hide Purchase Report Title"
+msgstr "Piilota ostotilauksen otsikko"
+
+#. module: purchase_report_title
+#: model_terms:ir.ui.view,arch_db:purchase_report_title.res_config_settings_view_form
+msgid ""
+"Hide the document name, e.g. 'Purchase Order #', from the heading of "
+"Purchase Order and Request for Quotation prints"
+msgstr ""
+"Piilota asiakirjan nimi, esim. 'Ostotilaus #', ostotilauksen ja "
+"tarjouspyynnön tulosteen otsikkoriviltä"
+
+#. module: purchase_report_title
+#: model_terms:ir.ui.view,arch_db:purchase_report_title.res_config_settings_view_form
+msgid ""
+"Hide the order number from the heading of Purchase Order and Request for "
+"Quotation prints"
+msgstr ""
+"Piilota tilausnumero ostotilauksen ja tarjouspyynnön tulosteen "
+"otsikkoriviltä"
+
+#. module: purchase_report_title
+#: model_terms:ir.ui.view,arch_db:purchase_report_title.res_config_settings_view_form
+msgid "Hide the title of Purchase Order and Request for Quotation prints"
+msgstr "Piilota ostotilauksen ja tarjouspyynnön tulosteen otsikko"
 
 #. module: purchase_report_title
 #: model_terms:ir.ui.view,arch_db:purchase_report_title.report_purchaseorder_document

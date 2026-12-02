@@ -8,11 +8,28 @@
       <t t-set="report_title">REQUEST FOR QUOTATION</t>
       <t
         t-set="report_title"
-        t-value="o.with_context(lang=o.partner_id.lang).company_id.purchase_rfq_report_title or report_title"
+        t-value="False if o.company_id.hide_purchase_report_title else o.with_context(lang=o.partner_id.lang).company_id.purchase_rfq_report_title or report_title"
       />
     </xpath>
-    <xpath expr="//t[@t-set='layout_document_title']//span[1]" position="attributes">
-      <attribute name="class">d-none</attribute>
+    <!-- The number is inside the name's span: move it out so that both can be
+         hidden separately -->
+    <xpath expr="//t[@t-set='layout_document_title']/span" position="after">
+      <xpath
+        expr="//t[@t-set='layout_document_title']/span/span[@t-field='o.name']"
+        position="move"
+      />
+    </xpath>
+    <xpath
+      expr="//t[@t-set='layout_document_title']/span[not(@t-field)]"
+      position="attributes"
+    >
+      <attribute name="t-if">not o.company_id.hide_purchase_report_name</attribute>
+    </xpath>
+    <xpath
+      expr="//t[@t-set='layout_document_title']/span[@t-field='o.name']"
+      position="attributes"
+    >
+      <attribute name="t-if">not o.company_id.hide_purchase_report_text</attribute>
     </xpath>
   </template>
   <template
@@ -23,20 +40,36 @@
       <t t-set="report_title">PURCHASE ORDER</t>
       <t
         t-set="report_title"
-        t-value="o.with_context(lang=o.partner_id.lang).company_id.purchase_order_report_title or report_title"
+        t-value="False if o.company_id.hide_purchase_report_title else o.with_context(lang=o.partner_id.lang).company_id.purchase_order_report_title or report_title"
       />
     </xpath>
+    <!-- The name and the number share one element per state, so the number
+         gets its own condition and a hidden name redefines the heading below.
+         The state conditions stay as in core, as other modules locate them. -->
     <xpath
-      expr='//t[@t-if="o.state in [&apos;draft&apos;, &apos;sent&apos;, &apos;to approve&apos;]"]'
+      expr='//t[@t-set="layout_document_title"]/t[@t-if="o.state in [&apos;draft&apos;, &apos;sent&apos;, &apos;to approve&apos;]"]/span'
       position="attributes"
     >
-      <attribute name="class">d-none</attribute>
+      <attribute name="t-if">not o.company_id.hide_purchase_report_text</attribute>
     </xpath>
-    <xpath expr='//t[@t-if="o.state == &apos;purchase&apos;"]' position="attributes">
-      <attribute name="class">d-none</attribute>
+    <xpath
+      expr='//t[@t-set="layout_document_title"]/t[@t-if="o.state == &apos;purchase&apos;"]/span'
+      position="attributes"
+    >
+      <attribute name="t-if">not o.company_id.hide_purchase_report_text</attribute>
     </xpath>
-    <xpath expr='//t[@t-if="o.state == &apos;cancel&apos;"]' position="attributes">
-      <attribute name="class">d-none</attribute>
+    <xpath
+      expr='//t[@t-set="layout_document_title"]/t[@t-if="o.state == &apos;cancel&apos;"]/span'
+      position="attributes"
+    >
+      <attribute name="t-if">not o.company_id.hide_purchase_report_text</attribute>
+    </xpath>
+    <xpath expr="//t[@t-set='layout_document_title']" position="after">
+      <t t-if="o.company_id.hide_purchase_report_name">
+        <t t-set="layout_document_title">
+          <span t-if="not o.company_id.hide_purchase_report_text" t-field="o.name" />
+        </t>
+      </t>
     </xpath>
   </template>
 </odoo>

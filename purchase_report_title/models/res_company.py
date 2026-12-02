@@ -2,7 +2,13 @@ from odoo import fields, models
 from odoo.tools import SQL
 from odoo.tools.sql import column_exists
 
-REPORT_TITLE_FIELDS = ("purchase_order_report_title", "purchase_rfq_report_title")
+REPORT_TITLE_FIELDS = (
+    "purchase_order_report_title",
+    "purchase_rfq_report_title",
+    "hide_purchase_report_title",
+    "hide_purchase_report_text",
+    "hide_purchase_report_name",
+)
 
 
 class ResCompany(models.Model):
@@ -17,6 +23,9 @@ class ResCompany(models.Model):
         default="",
         translate=True,
     )
+    hide_purchase_report_title = fields.Boolean()
+    hide_purchase_report_text = fields.Boolean()
+    hide_purchase_report_name = fields.Boolean()
 
     def _register_hook(self):
         """Create the report title columns when the server restarts.
