@@ -21,7 +21,7 @@
 {
     "name": "Set Analytic Account for Purchase Order Lines",
     "summary": "Enable to set Analytic account to PO lines based on PO project",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Purchases",
     "website": "https://github.com/tawasta/purchase",
     "author": "Futural",
