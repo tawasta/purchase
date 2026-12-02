@@ -21,7 +21,7 @@
 {
     "name": "Purchase Report Title",
     "summary": "Replaces default titles with a better purchase report title",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Reporting",
     "website": "https://github.com/tawasta/purchase",
     "author": "Futural",

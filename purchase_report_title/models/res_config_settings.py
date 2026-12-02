@@ -16,3 +16,15 @@ class ResConfigSettings(models.TransientModel):
         readonly=False,
         translate=True,
     )
+    hide_purchase_report_title = fields.Boolean(
+        related="company_id.hide_purchase_report_title",
+        readonly=False,
+    )
+    hide_purchase_report_text = fields.Boolean(
+        related="company_id.hide_purchase_report_text",
+        readonly=False,
+    )
+    hide_purchase_report_name = fields.Boolean(
+        related="company_id.hide_purchase_report_name",
+        readonly=False,
+    )

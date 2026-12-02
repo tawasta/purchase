@@ -9,6 +9,8 @@ Purchase Order Report Title
   prints with PURCHASE ORDER and REQUEST FOR QUOTATION.
 * The titles can be changed per company in the purchase settings. An empty
   setting uses the default title.
+* The title, and the document name and the order number in the heading of the
+  print, can be hidden per company in the purchase settings.
 
 Configuration
 =============
@@ -16,6 +18,15 @@ Configuration
 * Set Purchase Order Report Title and RFQ Report Title, and their translations.
   The print uses the language of the vendor.
 * Leave a field empty to use the default title.
+* Hide Purchase Report Title hides the title of the print.
+* Hide Purchase Report Text hides the order number from the heading of the
+  print.
+* Hide Purchase Report Name hides the document name, such as "Purchase
+  Order #", from the heading of the print.
+* The hide options apply to both the Purchase Order and the Request for
+  Quotation prints, and they are off by default. The heading of the Request
+  for Quotation print was previously always hidden: turn on both Hide Purchase
+  Report Text and Hide Purchase Report Name to keep it hidden.
 
 Usage
 =====

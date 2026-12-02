@@ -21,6 +21,27 @@
           >
             <field name="purchase_rfq_report_title" />
           </setting>
+          <setting
+            id="hide_purchase_report_title"
+            company_dependent="1"
+            help="Hide the title of Purchase Order and Request for Quotation prints"
+          >
+            <field name="hide_purchase_report_title" />
+          </setting>
+          <setting
+            id="hide_purchase_report_text"
+            company_dependent="1"
+            help="Hide the order number from the heading of Purchase Order and Request for Quotation prints"
+          >
+            <field name="hide_purchase_report_text" />
+          </setting>
+          <setting
+            id="hide_purchase_report_name"
+            company_dependent="1"
+            help="Hide the document name, e.g. 'Purchase Order #', from the heading of Purchase Order and Request for Quotation prints"
+          >
+            <field name="hide_purchase_report_name" />
+          </setting>
         </block>
       </xpath>
     </field>
