@@ -4,6 +4,13 @@
     id="report_purchaseorder_document_orderlines"
     inherit_id="purchase.report_purchaseorder_document"
   >
+    <!-- Show the discount column only when it carries information, as core sale and invoice reports do -->
+    <xpath expr="//table[hasclass('o_main_table')]" position="before">
+      <t
+        t-set="display_discount"
+        t-value="any(line.discount for line in o.order_line if line.product_qty)"
+      />
+    </xpath>
     <!-- Reorder orderline and add name field for each item -->
     <xpath expr="//thead/tr" position="attributes">
       <attribute name="t-if">1 == 0</attribute>
@@ -21,6 +28,14 @@
         </th>
         <th name="th_price_unit" class="text-center" id="th_price_unit">
           <strong>Unit Price</strong>
+        </th>
+        <th
+          name="th_discount"
+          id="th_discount"
+          t-if="display_discount"
+          class="text-end"
+        >
+          <strong>Disc.</strong>
         </th>
         <th name="th_taxes" class="text-right" id="th_taxes">
           <strong>Taxes</strong>
@@ -48,6 +63,9 @@
         </td>
         <td name="td_price_unit" class="text-center">
           <span t-field="line.price_unit" />
+        </td>
+        <td name="td_discount" t-if="display_discount" class="text-end">
+          <span class="text-align-bottom"><span t-field="line.discount" />%</span>
         </td>
         <td name="td_taxes" class="text-right">
           <span t-esc="', '.join(map(lambda x: x.name, line.tax_ids))" />

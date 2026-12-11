@@ -7,6 +7,7 @@ Purchase Report Orderlines
 ==========================
 * Adds name fields for orderline headers for easier xpath.
 * Changes default order of orderlines.
+* Shows a discount column when any order line has a discount.
 
 Configuration
 =============
@@ -18,7 +19,8 @@ Usage
 
 Known issues / Roadmap
 ======================
-\-
+* Consider if this module could be dropped in 20.0 version upgrade.
+  It is a dependency for multiple PO line related customization modules.
 
 Credits
 =======
