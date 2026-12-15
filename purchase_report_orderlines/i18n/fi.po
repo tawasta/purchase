@@ -32,6 +32,11 @@ msgstr "<strong>Kuvaus</strong>"
 
 #. module: purchase_report_orderlines
 #: model_terms:ir.ui.view,arch_db:purchase_report_orderlines.report_purchaseorder_document_orderlines
+msgid "<strong>Disc.</strong>"
+msgstr "<strong>Ale-%</strong>"
+
+#. module: purchase_report_orderlines
+#: model_terms:ir.ui.view,arch_db:purchase_report_orderlines.report_purchaseorder_document_orderlines
 msgid "<strong>Qty</strong>"
 msgstr "<strong>Määrä</strong>"
 
