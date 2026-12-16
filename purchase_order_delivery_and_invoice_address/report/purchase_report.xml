@@ -16,7 +16,7 @@
       <strong>Invoice address:</strong>
       <div
         t-field="o.related_company_partner_id"
-        t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'
+        t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
       />
     </xpath>
   </template>
@@ -35,14 +35,14 @@
           <strong>Shipping address:</strong>
           <div
             t-field="o.po_delivery_address_id"
-            t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'
+            t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
           />
 
           <br />
           <strong>Invoice address:</strong>
           <div
             t-field="o.po_invoice_address_id"
-            t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'
+            t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
           />
         </t>
       </t>
@@ -53,7 +53,7 @@
       <strong>Invoice address:</strong>
       <div
         t-field="o.related_company_partner_id"
-        t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'
+        t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
       />
     </xpath>
   </template>
@@ -74,7 +74,7 @@
       <strong>Invoice address:</strong>
       <div
         t-field="o.related_company_partner_id"
-        t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'
+        t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
       />
     </xpath>
   </template>
@@ -97,14 +97,14 @@
           <strong>Shipping address:</strong>
           <div
             t-field="o.po_delivery_address_id"
-            t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'
+            t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
           />
 
           <br />
           <strong>Invoice address:</strong>
           <div
             t-field="o.po_invoice_address_id"
-            t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'
+            t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
           />
         </t>
       </t>
@@ -115,7 +115,7 @@
       <strong>Invoice address:</strong>
       <div
         t-field="o.related_company_partner_id"
-        t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'
+        t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
       />
     </xpath>
   </template>
