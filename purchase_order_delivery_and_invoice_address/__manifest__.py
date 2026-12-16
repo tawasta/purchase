@@ -21,7 +21,7 @@
 {
     "name": "Adds Delivery and Invoice addresses to purchases",
     "summary": "Adds Delivery and Invoice addresses to purchases",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Purchases",
     "website": "https://github.com/tawasta/purchase",
     "author": "Futural",
