@@ -8,7 +8,9 @@ Purchase Order mailing – Send e-mail to vendor contact
 
 ::
 
-    Try to send e-mail to vendor contact in purchase order thread
+    Try to send e-mail to vendor contact in purchase order thread.
+    This ALSO affects e-mails sent with purchase order form view
+    buttons!
 
 Configuration
 =============
@@ -20,7 +22,9 @@ Usage
 =====
 ::
 
-    Just install the module
+    Just install the module. Vendor's contact will be used to
+    receive e-mails sent from PO chatter AND buttons which send
+    e-mails.
 
 Known issues / Roadmap
 ======================
