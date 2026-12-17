@@ -21,7 +21,7 @@
 {
     "name": "Purchase Order mailing – Send e-mail to vendor contact",
     "summary": "Try to send e-mail to vendor contact in purchase order thread",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Mail",
     "website": "https://github.com/tawasta/purchase",
     "author": "Futural",
