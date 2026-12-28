@@ -21,7 +21,7 @@
 {
     "name": "Purchase Order - add Purchase clause to note field",
     "summary": "Purchase Order - add Purchase clause to note field",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "category": "Purchase Workflow",
     "website": "https://github.com/tawasta/purchase",
     "author": "Futural",

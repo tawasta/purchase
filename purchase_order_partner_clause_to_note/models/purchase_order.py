@@ -9,7 +9,7 @@ class PurchaseOrder(models.Model):
         result = super().onchange_partner_id()
 
         partner = self.partner_id
-        purchase_clause = partner.purchase_clause
+        purchase_clause = partner.purchase_clause or ""
 
         if (
             partner
@@ -32,7 +32,14 @@ class PurchaseOrder(models.Model):
             picking_type_id = vals.get("picking_type_id")
             picking_type = self.env["stock.picking.type"].browse(picking_type_id)
 
-            if (
+            if picking_type.purchase_clause:
+                if vals.get("notes"):
+                    vals["notes"] += "{}{}".format(
+                        "\n", picking_type.purchase_clause.clause
+                    )
+                else:
+                    vals["notes"] = f"{picking_type.purchase_clause.clause}"
+            elif (
                 partner
                 and partner.purchase_clause
                 and partner.purchase_clause.used_for == "purchase"
@@ -41,6 +48,24 @@ class PurchaseOrder(models.Model):
                 if vals.get("notes"):
                     vals["notes"] += "{}{}".format("\n", partner.purchase_clause.clause)
                 else:
-                    vals["notes"] = f"{partner.purchase_clause.clause}"
+                    vals["notes"] = (
+                        partner.purchase_clause
+                        and f"{partner.purchase_clause.clause}"
+                        or ""
+                    )
+            else:
+                pass
 
         return super().create(vals_list)
+
+    def write(self, vals):
+        picking_type_id = vals.get("picking_type_id")
+        picking_type = self.env["stock.picking.type"].browse(picking_type_id)
+
+        if picking_type_id and picking_type.purchase_clause:
+            if self.notes:
+                self.notes += "{}{}".format("\n", picking_type.purchase_clause.clause)
+            else:
+                self.notes = f"{picking_type.purchase_clause.clause}"
+
+        return super().write(vals)
